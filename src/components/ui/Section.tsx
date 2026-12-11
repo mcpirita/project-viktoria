@@ -16,8 +16,8 @@ type SectionProps = {
 };
 
 const TONE_BG: Record<SectionTone, string> = {
-  paper: "bg-[--color-paper]",
-  rose: "bg-[--color-rose]",
+  paper: "bg-(--color-paper)",
+  rose: "bg-(--color-rose)",
   // top→bottom dusty-rose gradient (contact page mood from the reference)
   "rose-gradient":
     "bg-[linear-gradient(180deg,var(--color-rose-soft)_0%,var(--color-rose)_45%,var(--color-rose-deep)_100%)]",

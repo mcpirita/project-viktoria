@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Сканировать только исходники. Иначе Tailwind вытаскивает «классы» из текста
+ * планов и рефлексий (plans/, история/, research/) и печёт мёртвый CSS. */
+@source not "../../plans";
+@source not "../../research";
+@source not "../../история";
+@source not "../../content";
+
 /* ===========================================================================
  * Viktoria Martjanova — Design System (Phase D)
  * Tailwind v4 CSS-first. All design tokens live in @theme below.
@@ -98,6 +105,10 @@
 
   /* ---- Motion ---------------------------------------------------------- */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Response curve: leaves immediately, settles without overshoot. For anything
+   * that answers a pointer — press states, hover affordances. Editorial ease is
+   * for ambient motion; this one is for feedback. */
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* ===========================================================================
@@ -137,6 +148,14 @@
   ::selection {
     background-color: var(--color-maroon);
     color: var(--color-paper);
+  }
+
+  /* Keyboard focus, everywhere and by default. The custom cursor hides the
+   * native pointer, so the keyboard path must never be left without a visible
+   * marker. `:focus-visible` = keyboard only; a mouse click stays quiet. */
+  :focus-visible {
+    outline: 2px solid var(--color-maroon);
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -263,6 +282,7 @@
   color: var(--color-maroon-muted);
   margin: 0 0.9rem;
 }
+
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);
@@ -304,22 +324,21 @@
   will-change: transform;
 }
 
-/* Trailing hollow ring — eases toward the pointer, grows over clickables. */
+/* Trailing hollow ring — eases toward the pointer, grows over clickables.
+ * Size is NOT animated here: CustomCursor drives `scale` inside the same
+ * transform it already writes each frame, so growing and pressing stay on the
+ * compositor and can blend into each other mid-flight. Only colour transitions. */
 .cursor-ring {
   width: 2rem;
   height: 2rem;
   border: 1px solid var(--color-maroon);
   border-radius: 9999px;
   transition:
-    width 0.25s var(--ease-editorial),
-    height 0.25s var(--ease-editorial),
     background-color 0.25s var(--ease-editorial),
     border-color 0.25s var(--ease-editorial),
     opacity 0.3s var(--ease-editorial);
 }
 .cursor-ring--grow {
-  width: 3.25rem;
-  height: 3.25rem;
   background-color: color-mix(in srgb, var(--color-maroon) 14%, transparent);
   border-color: var(--color-maroon-soft);
 }

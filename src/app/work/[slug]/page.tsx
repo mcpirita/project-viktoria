@@ -72,15 +72,15 @@ export default async function WorkPage({
   return (
     <main id="top">
       {/* ---- Slim header bar — back to index ----------------------------- */}
-      <div className="sticky top-0 z-30 bg-[--color-paper]/90 backdrop-blur-md">
+      <div className="sticky top-0 z-30 bg-(--color-paper)/90 backdrop-blur-md">
         <Container className="flex h-14 items-center justify-between md:h-16">
           <Link
             href="/#works"
-            className="inline-flex min-h-[--spacing-touch] items-center font-serif text-[length:--text-xs] uppercase tracking-[--tracking-wider] text-[--color-maroon] link-editorial"
+            className="inline-flex min-h-(--spacing-touch) items-center font-serif text-(length:--text-xs) uppercase tracking-(--tracking-wider) text-(--color-maroon) link-editorial"
           >
             ← Index
           </Link>
-          <span className="font-serif text-[length:--text-xs] uppercase tracking-[--tracking-wider] text-[--color-maroon-deep]">
+          <span className="font-serif text-(length:--text-xs) uppercase tracking-(--tracking-wider) text-(--color-maroon-deep)">
             Viktoria Martjanova
           </span>
         </Container>
@@ -98,7 +98,7 @@ export default async function WorkPage({
             production={
               work.production ? work.production.toUpperCase() : undefined
             }
-            className="text-[length:--text-sm]"
+            className="text-(length:--text-sm)"
           />
         </div>
 
@@ -108,10 +108,10 @@ export default async function WorkPage({
             {credits.map((row) => (
               <div
                 key={row.label}
-                className="flex items-baseline justify-between gap-6 border-b border-[--color-line-rose] pb-2.5"
+                className="flex items-baseline justify-between gap-6 border-b border-(--color-line-rose) pb-2.5"
               >
                 <dt className="label-eyebrow">{row.label}</dt>
-                <dd className="text-right font-serif text-[length:--text-sm] tracking-[--tracking-wide] text-[--color-maroon]">
+                <dd className="text-right font-serif text-(length:--text-sm) tracking-(--tracking-wide) text-(--color-maroon)">
                   {row.value}
                 </dd>
               </div>
@@ -130,7 +130,7 @@ export default async function WorkPage({
             blurDataURL={poster?.blurDataURL}
             aspectRatio={poster?.aspectRatio ?? 16 / 9}
             sizes="(min-width: 1024px) 75vw, 100vw"
-            className="rounded-[--radius-sm]"
+            className="rounded-(--radius-sm)"
           />
         </Container>
       )}
@@ -147,7 +147,7 @@ export default async function WorkPage({
 
       {/* ---- Footer nav -------------------------------------------------- */}
       <Section tone="rose" className="py-[clamp(2.5rem,6vw,5rem)]">
-        <Body className="uppercase tracking-[--tracking-wide]">
+        <Body caps>
           <Link href="/#works" className="link-editorial">
             ← Back to all works
           </Link>

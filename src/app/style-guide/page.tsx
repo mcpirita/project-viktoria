@@ -52,12 +52,12 @@ const SWATCHES: { name: string; token: string; hex: string; ink?: boolean }[] =
   ];
 
 const SCALE: { name: string; cls: string; note: string }[] = [
-  { name: "hero", cls: "text-[length:--text-hero]", note: "clamp → 7.5rem max" },
-  { name: "3xl", cls: "text-[length:--text-3xl]", note: "display" },
-  { name: "2xl", cls: "text-[length:--text-2xl]", note: "section title" },
-  { name: "xl", cls: "text-[length:--text-xl]", note: "sub-heading" },
-  { name: "base", cls: "text-[length:--text-base]", note: "body floor 16px" },
-  { name: "xs", cls: "text-[length:--text-xs]", note: "caption" },
+  { name: "hero", cls: "text-(length:--text-hero)", note: "clamp → 7.5rem max" },
+  { name: "3xl", cls: "text-(length:--text-3xl)", note: "display" },
+  { name: "2xl", cls: "text-(length:--text-2xl)", note: "section title" },
+  { name: "xl", cls: "text-(length:--text-xl)", note: "sub-heading" },
+  { name: "base", cls: "text-(length:--text-base)", note: "body floor 16px" },
+  { name: "xs", cls: "text-(length:--text-xs)", note: "caption" },
 ];
 
 const TRACKING: { name: string; token: string }[] = [
@@ -98,7 +98,7 @@ export default function StyleGuide() {
             <br />
             Martjanova
           </Display>
-          <p className="mt-6 max-w-[34ch] font-serif text-[length:--text-lg] uppercase tracking-[--tracking-wide] text-[--color-maroon-soft]">
+          <p className="mt-6 max-w-[34ch] font-serif text-(length:--text-lg) uppercase tracking-(--tracking-wide) text-(--color-maroon-soft)">
             Art department for film &amp; advertising
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
@@ -112,7 +112,7 @@ export default function StyleGuide() {
 
       {/* ---- Works block sample (rose field) ----------------------------- */}
       <Section id="works" tone="rose">
-        <Eyebrow className="mb-8 text-[--color-maroon-soft]">
+        <Eyebrow className="mb-8 text-(--color-maroon-soft)">
           SELECTED WORKS:
         </Eyebrow>
         <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -120,12 +120,12 @@ export default function StyleGuide() {
             <figure key={w.client + i}>
               {/* explicit aspect ratio = anti-CLS placeholder for stills */}
               <div
-                className="w-full overflow-hidden rounded-[--radius-sm] bg-[--color-rose-deep]"
+                className="w-full overflow-hidden rounded-(--radius-sm) bg-(--color-rose-deep)"
                 style={{ aspectRatio: i === 0 ? "4 / 3" : "3 / 4" }}
                 aria-hidden
               >
                 <div className="flex h-full w-full items-center justify-center">
-                  <MicroLabel className="text-[--color-maroon-muted]">
+                  <MicroLabel className="text-(--color-maroon-muted)">
                     STILL {i + 1}
                   </MicroLabel>
                 </div>
@@ -149,10 +149,10 @@ export default function StyleGuide() {
           {SWATCHES.map((s) => (
             <div key={s.token}>
               <div
-                className="aspect-[4/3] w-full rounded-[--radius-sm] border border-[--color-line]"
+                className="aspect-[4/3] w-full rounded-(--radius-sm) border border-(--color-line)"
                 style={{ backgroundColor: `var(${s.token})` }}
               />
-              <p className="mt-2 font-serif text-[length:--text-sm] text-[--color-maroon-deep]">
+              <p className="mt-2 font-serif text-(length:--text-sm) text-(--color-maroon-deep)">
                 {s.name}
               </p>
               <Caption className="font-mono normal-case tracking-normal">
@@ -170,14 +170,14 @@ export default function StyleGuide() {
           {SCALE.map((t) => (
             <div
               key={t.name}
-              className="flex flex-col gap-1 border-b border-[--color-line] pb-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+              className="flex flex-col gap-1 border-b border-(--color-line) pb-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
             >
               <span
-                className={`${t.cls} font-serif uppercase tracking-[--tracking-tight] text-[--color-maroon-deep] leading-none`}
+                className={`${t.cls} font-serif uppercase tracking-(--tracking-tight) text-(--color-maroon-deep) leading-none`}
               >
                 Aa Editorial
               </span>
-              <Caption className="shrink-0 normal-case tracking-normal text-[--color-maroon-muted]">
+              <Caption className="shrink-0 normal-case tracking-normal text-(--color-maroon-muted)">
                 {t.name} · {t.note}
               </Caption>
             </div>
@@ -192,7 +192,7 @@ export default function StyleGuide() {
           {TRACKING.map((t) => (
             <p
               key={t.name}
-              className="font-serif text-[length:--text-base] uppercase text-[--color-maroon]"
+              className="font-serif text-(length:--text-base) uppercase text-(--color-maroon)"
               style={{ letterSpacing: `var(${t.token})` }}
             >
               Selected works — {t.name}
@@ -211,18 +211,18 @@ export default function StyleGuide() {
 
         <div className="space-y-12">
           <div>
-            <Caption className="mb-3 text-[--color-maroon-muted]">
+            <Caption className="mb-3 text-(--color-maroon-muted)">
               Hairline (paper · rose · ink)
             </Caption>
             <Hairline />
-            <div className="my-4 bg-[--color-rose] p-4">
+            <div className="my-4 bg-(--color-rose) p-4">
               <Hairline tone="rose" />
             </div>
             <Hairline tone="ink" />
           </div>
 
           <div>
-            <Caption className="mb-3 text-[--color-maroon-muted]">
+            <Caption className="mb-3 text-(--color-maroon-muted)">
               Work caption — CLIENT, TITLE, PRODUCTION
             </Caption>
             <div className="space-y-2">
@@ -237,7 +237,7 @@ export default function StyleGuide() {
           </div>
 
           <div>
-            <Caption className="mb-3 text-[--color-maroon-muted]">
+            <Caption className="mb-3 text-(--color-maroon-muted)">
               Buttons (≥44px tap target)
             </Caption>
             <div className="flex flex-wrap items-center gap-4">
@@ -249,11 +249,11 @@ export default function StyleGuide() {
           </div>
 
           <div>
-            <Caption className="mb-3 text-[--color-maroon-muted]">
+            <Caption className="mb-3 text-(--color-maroon-muted)">
               Bio (prose measure)
             </Caption>
             <Container width="prose" className="px-0">
-              <Body className="uppercase tracking-[--tracking-wide]">
+              <Body caps>
                 Viktoria Martjanova is an art department artist working across
                 film and advertising. She moves between costume and wardrobe,
                 set design, props and production design, shaping the look of a

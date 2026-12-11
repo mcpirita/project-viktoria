@@ -19,7 +19,7 @@ export function Display({
 }: BaseTextProps) {
   return (
     <Tag
-      className={`font-serif text-[length:--text-hero] leading-[--text-hero--line-height] tracking-[--tracking-tightest] font-light uppercase text-[--color-maroon-deep] ${className}`}
+      className={`font-serif text-(length:--text-hero) leading-(--text-hero--line-height) tracking-(--tracking-tightest) font-light uppercase text-(--color-maroon-deep) ${className}`}
     >
       {children}
     </Tag>
@@ -38,13 +38,13 @@ export function Heading({
   const Tag = (as ?? `h${level}`) as ElementType;
   const size =
     level === 1
-      ? "text-[length:--text-3xl] leading-[--text-3xl--line-height] tracking-[--tracking-tight]"
+      ? "text-(length:--text-3xl) leading-(--text-3xl--line-height) tracking-(--tracking-tight)"
       : level === 2
-        ? "text-[length:--text-2xl] leading-[--text-2xl--line-height] tracking-[--tracking-tight]"
-        : "text-[length:--text-xl] leading-[--text-xl--line-height] tracking-[--tracking-normal]";
+        ? "text-(length:--text-2xl) leading-(--text-2xl--line-height) tracking-(--tracking-tight)"
+        : "text-(length:--text-xl) leading-(--text-xl--line-height) tracking-(--tracking-normal)";
   return (
     <Tag
-      className={`font-serif font-normal text-[--color-maroon-deep] ${size} ${className}`}
+      className={`font-serif font-normal text-(--color-maroon-deep) ${size} ${className}`}
     >
       {children}
     </Tag>
@@ -69,15 +69,30 @@ export function MicroLabel({
   return <Tag className={`label-micro ${className}`}>{children}</Tag>;
 }
 
-/** Body prose — 16px floor, serif, readable measure. */
+/**
+ * Body prose — 16px floor, serif, readable measure.
+ *
+ * `caps` sets the paragraph in the site's editorial capitals (the About bio).
+ * It is a variant rather than classes bolted on from outside for two reasons.
+ * Typographic: caps have no descenders, so the 1.6 body leading opens a visibly
+ * wider gap between lines and the paragraph falls apart into separate rows —
+ * caps need their own, tighter leading, and their own tracking. Mechanical: both
+ * values would otherwise be two competing `leading-*` / `tracking-*` utilities
+ * on one element, and Tailwind settles that by stylesheet order rather than by
+ * the one the caller passed — the override silently loses.
+ */
 export function Body({
   children,
   as: Tag = "p",
   className = "",
-}: BaseTextProps) {
+  caps = false,
+}: BaseTextProps & { caps?: boolean }) {
+  const setting = caps
+    ? "uppercase leading-[1.5] tracking-(--tracking-wide)"
+    : "leading-(--text-base--line-height)";
   return (
     <Tag
-      className={`font-serif text-[length:--text-base] leading-[--text-base--line-height] text-[--color-maroon] ${className}`}
+      className={`font-serif text-(length:--text-base) ${setting} text-(--color-maroon) ${className}`}
     >
       {children}
     </Tag>
@@ -92,7 +107,7 @@ export function Caption({
 }: BaseTextProps) {
   return (
     <Tag
-      className={`font-serif text-[length:--text-xs] leading-[--text-xs--line-height] tracking-[--tracking-wide] text-[--color-maroon-soft] ${className}`}
+      className={`font-serif text-(length:--text-xs) leading-(--text-xs--line-height) tracking-(--tracking-wide) text-(--color-maroon-soft) ${className}`}
     >
       {children}
     </Tag>

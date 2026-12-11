@@ -55,7 +55,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={fraunces.variable}>
+    // `data-scroll-behavior` tells Next that the smooth scrolling set in
+    // globals.css is deliberate, so it suppresses it during route transitions —
+    // otherwise opening a work animates the scroll to top and the new page
+    // arrives late. Ambient smoothness on anchors, instant on navigation.
+    <html
+      lang="en"
+      className={fraunces.variable}
+      data-scroll-behavior="smooth"
+    >
       <body>
         {children}
         <CustomCursor />

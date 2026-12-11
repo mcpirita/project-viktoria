@@ -26,10 +26,10 @@ export function Container({
   className = "",
 }: ContainerProps) {
   const max =
-    width === "prose" ? "max-w-[--container-prose]" : "max-w-[--container-site]";
+    width === "prose" ? "max-w-(--container-prose)" : "max-w-(--container-site)";
   return (
     <Tag
-      className={`mx-auto w-full ${max} px-[--spacing-gutter] md:px-[--spacing-gutter-lg] ${className}`}
+      className={`mx-auto w-full ${max} px-(--spacing-gutter) md:px-(--spacing-gutter-lg) ${className}`}
     >
       {children}
     </Tag>

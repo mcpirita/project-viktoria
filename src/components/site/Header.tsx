@@ -27,13 +27,13 @@ export function Header({
   marqueeItems: string[];
 }) {
   return (
-    <header className="sticky top-0 z-30 bg-[--color-paper]/90 backdrop-blur-md">
-      <div className="mx-auto w-full max-w-[--container-site] px-[--spacing-gutter] md:px-[--spacing-gutter-lg]">
+    <header className="sticky top-0 z-30 bg-(--color-paper)/90 backdrop-blur-md">
+      <div className="mx-auto w-full max-w-(--container-site) px-(--spacing-gutter) md:px-(--spacing-gutter-lg)">
         {/* Row 1 — centred name */}
         <div className="flex justify-center pt-3 pb-1.5">
           <a
             href="#top"
-            className="font-serif text-[length:--text-sm] uppercase tracking-[--tracking-wider] text-[--color-maroon-deep] sm:text-[length:--text-base]"
+            className="inline-flex font-serif text-(length:--text-sm) uppercase tracking-(--tracking-wider) text-(--color-maroon-deep) transition-transform duration-100 ease-(--ease-press) active:scale-[0.98] sm:text-(length:--text-base)"
           >
             Viktoria Martjanova
           </a>
@@ -42,7 +42,7 @@ export function Header({
         {/* Row 1 (cont.) — centred curated menu */}
         <nav
           aria-label="Sections"
-          className="-mx-[--spacing-gutter] flex justify-start gap-1 overflow-x-auto px-[--spacing-gutter] pb-2 sm:justify-center"
+          className="-mx-(--spacing-gutter) flex justify-start gap-1 overflow-x-auto px-(--spacing-gutter) pb-2 sm:justify-center"
         >
           <Chip
             label={ALL}
@@ -63,7 +63,7 @@ export function Header({
       <hr className="hairline hairline--ink" />
 
       {/* Row 2 — clients marquee */}
-      <div className="mx-auto w-full max-w-[--container-site] px-[--spacing-gutter] py-2 md:px-[--spacing-gutter-lg]">
+      <div className="mx-auto w-full max-w-(--container-site) px-(--spacing-gutter) py-2 md:px-(--spacing-gutter-lg)">
         <Marquee items={marqueeItems} />
       </div>
 
@@ -86,10 +86,10 @@ function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`inline-flex min-h-[--spacing-touch] shrink-0 items-center whitespace-nowrap rounded-[--radius-sm] px-3 font-serif text-[length:--text-xs] uppercase tracking-[--tracking-wide] transition-colors duration-300 ease-[--ease-editorial] ${
+      className={`inline-flex min-h-(--spacing-touch) shrink-0 items-center whitespace-nowrap rounded-(--radius-sm) px-3 font-serif text-(length:--text-xs) uppercase tracking-(--tracking-wide) transition-[color,background-color,scale] duration-150 ease-(--ease-press) active:scale-[0.96] ${
         selected
-          ? "bg-[--color-maroon] text-[--color-paper]"
-          : "text-[--color-maroon-soft] hover:bg-[--color-paper-deep] hover:text-[--color-maroon]"
+          ? "bg-(--color-maroon) text-(--color-paper)"
+          : "text-(--color-maroon-soft) hover:bg-(--color-paper-deep) hover:text-(--color-maroon)"
       }`}
     >
       {label}

@@ -21,10 +21,10 @@ export function Button({
   ...rest
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center min-h-[--spacing-touch] font-serif uppercase text-[length:--text-xs] tracking-[--tracking-wider] text-[--color-maroon] transition-colors duration-300 ease-[--ease-editorial]";
+    "inline-flex items-center justify-center min-h-(--spacing-touch) font-serif uppercase text-(length:--text-xs) tracking-(--tracking-wider) text-(--color-maroon) transition-[color,background-color,scale] duration-150 ease-(--ease-press) active:scale-[0.97]";
   const variants = {
     outline:
-      "px-6 rounded-[--radius-sm] border border-[--color-maroon] hover:bg-[--color-maroon] hover:text-[--color-paper]",
+      "px-6 rounded-(--radius-sm) border border-(--color-maroon) hover:bg-(--color-maroon) hover:text-(--color-paper)",
     text: "link-editorial",
   } as const;
   return (
