@@ -48,7 +48,7 @@ export function ProjectGallery({
         <div
           role="tablist"
           aria-label="Gallery view"
-          className="mb-8 inline-flex gap-1 rounded-[--radius-sm] border border-[--color-line] p-1"
+          className="mb-8 inline-flex gap-1 rounded-(--radius-sm) border border-(--color-line) p-1"
         >
           <Tab id="final" current={tab} onClick={switchTo} label="Final" />
           <Tab id="process" current={tab} onClick={switchTo} label="Process" />
@@ -74,7 +74,7 @@ export function ProjectGallery({
           ))}
         </div>
       ) : (
-        <p className="work-caption text-[--color-maroon-muted]">
+        <p className="work-caption text-(--color-maroon-muted)">
           No {tab} frames yet.
         </p>
       )}
@@ -100,10 +100,10 @@ function Tab({
       role="tab"
       aria-selected={selected}
       onClick={() => onClick(id)}
-      className={`inline-flex min-h-[--spacing-touch] items-center rounded-[--radius-xs] px-5 font-serif text-[length:--text-xs] uppercase tracking-[--tracking-wider] transition-colors duration-300 ease-[--ease-editorial] ${
+      className={`inline-flex min-h-(--spacing-touch) items-center rounded-(--radius-xs) px-5 font-serif text-(length:--text-xs) uppercase tracking-(--tracking-wider) transition-[color,background-color,scale] duration-150 ease-(--ease-press) active:scale-[0.96] ${
         selected
-          ? "bg-[--color-maroon] text-[--color-paper]"
-          : "text-[--color-maroon-soft] hover:text-[--color-maroon]"
+          ? "bg-(--color-maroon) text-(--color-paper)"
+          : "text-(--color-maroon-soft) hover:text-(--color-maroon)"
       }`}
     >
       {label}

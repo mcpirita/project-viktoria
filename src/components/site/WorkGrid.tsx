@@ -89,20 +89,20 @@ export function WorkGrid({
       {/* Section label — the filter chips live in the sticky header and drive
           this grid via the `active` prop. */}
       <div className="mb-8 flex items-baseline justify-between gap-6">
-        <Eyebrow as="h2" className="text-[--color-maroon-soft]">
+        <Eyebrow as="h2" className="text-(--color-maroon-soft)">
           {label}
         </Eyebrow>
-        <span className="label-micro text-[--color-maroon-muted]">
+        <span className="label-micro text-(--color-maroon-muted)">
           {String(filtered.length).padStart(2, "0")}
         </span>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-[--radius-sm] border border-dashed border-[--color-line-rose] py-20 text-center">
-          <span className="label-eyebrow text-[--color-maroon-soft]">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-(--radius-sm) border border-dashed border-(--color-line-rose) py-20 text-center">
+          <span className="label-eyebrow text-(--color-maroon-soft)">
             Coming soon
           </span>
-          <p className="work-caption max-w-[32ch] text-[--color-maroon-muted]">
+          <p className="work-caption max-w-[32ch] text-(--color-maroon-muted)">
             New work in this section is being added.
           </p>
         </div>
@@ -175,9 +175,9 @@ function Tile({
   if (entry.isVideo && (entry.loopSrc || entry.video)) {
     const alt = [entry.client, entry.title].filter(Boolean).join(" — ");
     return (
-      <Link href={`/work/${entry.slug}`} className="group block outline-none">
+      <Link href={`/work/${entry.slug}`} className="group block">
         <div
-          className={`relative ${ratioClass} overflow-hidden rounded-[--radius-sm] bg-[--color-rose-deep]`}
+          className={`relative ${ratioClass} overflow-hidden rounded-(--radius-sm) bg-(--color-rose-deep) shadow-(--shadow-print) transition-transform duration-100 ease-(--ease-press) group-active:scale-[0.99]`}
         >
           <AutoplayBackground
             loop={entry.loopSrc}
@@ -189,9 +189,9 @@ function Tile({
           {/* Expand affordance — signals the tile opens the full work. */}
           <span
             aria-hidden
-            className="absolute bottom-0 right-0 m-2 rounded-[--radius-xs] bg-[--color-maroon]/85 px-2 py-1 opacity-0 transition-opacity duration-300 ease-[--ease-editorial] group-hover:opacity-100 group-focus-visible:opacity-100"
+            className="absolute bottom-0 right-0 m-2 translate-y-1 rounded-(--radius-xs) bg-(--color-maroon)/85 px-2 py-1 opacity-0 transition-[opacity,translate] duration-150 ease-(--ease-press) group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
           >
-            <span className="label-micro !text-[--color-paper]">OPEN →</span>
+            <span className="label-micro !text-(--color-paper)">OPEN →</span>
           </span>
         </div>
         {caption}
@@ -201,9 +201,9 @@ function Tile({
 
   // Photo work — and, for now, video works without a URL yet — link to the card.
   return (
-    <Link href={`/work/${entry.slug}`} className="group block outline-none">
+    <Link href={`/work/${entry.slug}`} className="group block">
       <div
-        className={`relative ${ratioClass} overflow-hidden rounded-[--radius-sm] bg-[--color-rose-deep]`}
+        className={`relative ${ratioClass} overflow-hidden rounded-(--radius-sm) bg-(--color-rose-deep) shadow-(--shadow-print) transition-transform duration-100 ease-(--ease-press) group-active:scale-[0.99]`}
       >
         {p ? (
           <Image
@@ -215,11 +215,11 @@ function Tile({
             loading={priority ? undefined : "lazy"}
             placeholder={p.blurDataURL ? "blur" : undefined}
             blurDataURL={p.blurDataURL}
-            className="object-cover transition-transform duration-500 ease-[--ease-editorial] group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-500 ease-(--ease-editorial) group-hover:scale-[1.03]"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
-            <span className="label-micro text-[--color-maroon-muted]">
+            <span className="label-micro text-(--color-maroon-muted)">
               {entry.client}
             </span>
           </div>
@@ -232,9 +232,9 @@ function Tile({
         {/* Hover affordance — subtle VIEW tag, pointer devices only. */}
         <span
           aria-hidden
-          className="absolute bottom-0 right-0 m-2 rounded-[--radius-xs] bg-[--color-maroon]/85 px-2 py-1 opacity-0 transition-opacity duration-300 ease-[--ease-editorial] group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="absolute bottom-0 right-0 m-2 translate-y-1 rounded-(--radius-xs) bg-(--color-maroon)/85 px-2 py-1 opacity-0 transition-[opacity,translate] duration-150 ease-(--ease-press) group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
         >
-          <span className="label-micro !text-[--color-paper]">VIEW →</span>
+          <span className="label-micro !text-(--color-paper)">VIEW →</span>
         </span>
       </div>
       {caption}
@@ -249,10 +249,10 @@ function PlayMarker() {
       aria-hidden
       className="pointer-events-none absolute inset-0 flex items-center justify-center"
     >
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[--color-paper]/85 shadow-[0_8px_24px_-8px_rgba(66,18,23,0.5)] backdrop-blur-sm transition-transform duration-300 ease-[--ease-editorial] group-hover:scale-110">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-(--color-paper)/85 shadow-[0_8px_24px_-8px_rgba(66,18,23,0.5)] backdrop-blur-sm transition-transform duration-300 ease-(--ease-editorial) group-hover:scale-110">
         <svg
           viewBox="0 0 24 24"
-          className="ml-0.5 h-5 w-5 fill-[--color-maroon]"
+          className="ml-0.5 h-5 w-5 fill-(--color-maroon)"
           aria-hidden
         >
           <path d="M8 5v14l11-7z" />

@@ -32,7 +32,7 @@ export function WorkFigure({
   if (!renderable) {
     return (
       <div
-        className={`relative w-full overflow-hidden rounded-[--radius-sm] bg-[--color-rose-deep] ${className}`}
+        className={`relative w-full overflow-hidden rounded-(--radius-sm) bg-(--color-rose-deep) shadow-(--shadow-print) ${className}`}
         style={{ aspectRatio: fallbackRatio }}
         aria-hidden
       >
@@ -45,7 +45,7 @@ export function WorkFigure({
           }}
         />
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="label-micro text-[--color-maroon-muted]">
+          <span className="label-micro text-(--color-maroon-muted)">
             {String(index + 1).padStart(2, "0")}
           </span>
         </div>
@@ -55,7 +55,7 @@ export function WorkFigure({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-[--radius-sm] bg-[--color-rose-deep] ${className}`}
+      className={`relative w-full overflow-hidden rounded-(--radius-sm) bg-(--color-rose-deep) shadow-(--shadow-print) ${className}`}
       style={{ aspectRatio: renderable.aspectRatio }}
     >
       <Image

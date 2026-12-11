@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { Body, Eyebrow, Heading, Section } from "@/components/ui";
+import { Body, Eyebrow, Section } from "@/components/ui";
 import { getFeatured } from "@/lib/works";
 import { pickCover } from "@/components/site/image";
 import { Showcase } from "@/components/site/Showcase";
+import { TypedHeading } from "@/components/site/TypedHeading.client";
 import type { IndexEntry } from "@/components/site/types";
 
 /**
@@ -85,29 +86,29 @@ export default async function Home() {
             sizes="(min-width: 1024px) 22rem, 100vw"
             placeholder="blur"
             blurDataURL="data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBACdASoUABkAPu1ur1KppiQnqAgBMB2JZQAAKtrjzmm0PyhrPZ4sht0hvgQA209LLkv35N0H25gpFOpYUhUfoZvMUq7n5pXRuC3Iauvqj//NRYRpHe7gQnAhZM03jE3HPIkh7dAJ1XQr7xByfCM6HuJ3tQvX93CO1P7csc3AAAAA"
-            className="h-auto w-full self-start rounded-[--radius-sm] object-cover"
+            className="h-auto w-full self-start rounded-(--radius-sm) object-cover shadow-(--shadow-print)"
           />
 
           <div>
             <Eyebrow as="h2" className="mb-6">
               ABOUT
             </Eyebrow>
-            <div className="max-w-[46ch] space-y-5 uppercase tracking-[--tracking-wide]">
-              <Body>
+<div className="max-w-[46ch] space-y-5">
+              <Body caps>
                 Viktoria Martjanova is a set designer and art director working
                 across film, advertising, editorial fashion, and live events.
                 Every project is built hands-on — custom props, physical
                 construction, full execution.
               </Body>
-              <Body>
+              <Body caps>
                 Alongside commercial work, she maintains an independent practice
                 as an installation and performance artist.
               </Body>
-              <Body>
+              <Body caps>
                 Taking commissions in set design, event design, and art
                 direction for film, music video, and theatre.
               </Body>
-              <Body>Based between Italy and Estonia, working worldwide.</Body>
+              <Body caps>Based between Italy and Estonia, working worldwide.</Body>
             </div>
 
             <Eyebrow as="h3" className="mb-4 mt-10">
@@ -122,7 +123,7 @@ export default async function Home() {
               ].map((award) => (
                 <li
                   key={award}
-                  className="font-serif text-[length:--text-sm] uppercase tracking-[--tracking-wide] text-[--color-maroon]"
+                  className="font-serif text-(length:--text-sm) uppercase tracking-(--tracking-wide) text-(--color-maroon)"
                 >
                   {award}
                 </li>
@@ -133,11 +134,13 @@ export default async function Home() {
       </Section>
 
       {/* ---- Contact (rose gradient, server) ----------------------------- */}
-      <Section id="contact" tone="rose-gradient">
+      {/* scroll-mt clears the sticky masthead when SAY HELLO jumps here. */}
+      <Section id="contact" tone="rose-gradient" className="scroll-mt-32">
         <Eyebrow className="mb-8">CONTACT</Eyebrow>
-        <Heading level={1} className="max-w-[16ch]">
-          Let&apos;s build the next scene.
-        </Heading>
+        <TypedHeading
+          text="Let's build the next scene."
+          className="max-w-[16ch]"
+        />
 
         <dl className="mt-12 grid grid-cols-1 gap-x-12 gap-y-6 sm:grid-cols-2 lg:max-w-3xl">
           {[
@@ -164,10 +167,10 @@ export default async function Home() {
           ].map((row) => (
             <div
               key={row.k}
-              className="flex items-baseline justify-between gap-6 border-b border-[--color-line-rose] pb-3"
+              className="flex items-baseline justify-between gap-6 border-b border-(--color-line-rose) pb-3"
             >
               <dt className="label-eyebrow">{row.k}</dt>
-              <dd className="font-serif text-[length:--text-sm] tracking-[--tracking-wide] text-[--color-maroon]">
+              <dd className="font-serif text-(length:--text-sm) tracking-(--tracking-wide) text-(--color-maroon)">
                 {row.href ? (
                   <a
                     href={row.href}
@@ -178,7 +181,7 @@ export default async function Home() {
                     {row.v}
                   </a>
                 ) : (
-                  <span className="uppercase text-[--color-maroon-muted]">
+                  <span className="uppercase text-(--color-maroon-muted)">
                     {row.v}
                   </span>
                 )}
@@ -187,7 +190,7 @@ export default async function Home() {
           ))}
         </dl>
 
-        <p className="mt-12 font-serif text-[length:--text-xs] uppercase tracking-[--tracking-wide] text-[--color-maroon-muted]">
+        <p className="mt-12 font-serif text-(length:--text-xs) uppercase tracking-(--tracking-wide) text-(--color-maroon-muted)">
           © 2026 Viktoria Martjanova
         </p>
       </Section>

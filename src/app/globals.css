@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Сканировать только исходники. Иначе Tailwind вытаскивает «классы» из текста
+ * планов и рефлексий (plans/, история/, research/) и печёт мёртвый CSS. */
+@source not "../../plans";
+@source not "../../research";
+@source not "../../история";
+@source not "../../content";
+
 /* ===========================================================================
  * Viktoria Martjanova — Design System (Phase D)
  * Tailwind v4 CSS-first. All design tokens live in @theme below.
@@ -96,8 +103,21 @@
   --radius-sm: 2px;
   --radius-md: 3px;
 
+  /* ---- Depth ------------------------------------------------------------
+   * One shadow for every image frame on the site. Tinted from the maroon ink,
+   * never neutral grey: the metaphor is a photographic print lying on the paper
+   * field, not a UI card floating in a browser. Two layers — a wide soft cast
+   * for the lift, a tight one for the contact edge where the print meets the
+   * surface. */
+  --shadow-print: 0 28px 52px -20px rgba(66, 18, 23, 0.42),
+    0 5px 12px -6px rgba(66, 18, 23, 0.24);
+
   /* ---- Motion ---------------------------------------------------------- */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Response curve: leaves immediately, settles without overshoot. For anything
+   * that answers a pointer — press states, hover affordances. Editorial ease is
+   * for ambient motion; this one is for feedback. */
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
 }
 
 /* ===========================================================================
@@ -137,6 +157,14 @@
   ::selection {
     background-color: var(--color-maroon);
     color: var(--color-paper);
+  }
+
+  /* Keyboard focus, everywhere and by default. The custom cursor hides the
+   * native pointer, so the keyboard path must never be left without a visible
+   * marker. `:focus-visible` = keyboard only; a mouse click stays quiet. */
+  :focus-visible {
+    outline: 2px solid var(--color-maroon);
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -263,6 +291,7 @@
   color: var(--color-maroon-muted);
   margin: 0 0.9rem;
 }
+
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);
@@ -285,6 +314,105 @@
   }
 }
 
+/* ---- "Say hello" live dot — the masthead's one piece of ambient motion.
+ * A slow breath, not a blink: it says "she's around", it doesn't demand a click.
+ * Opacity only (compositor), and it never drops out of sight entirely, so the
+ * dot still reads as a dot at every point of the cycle. */
+.say-hello__dot {
+  animation: say-hello-breathe 3.4s ease-in-out infinite;
+}
+
+/* The mark arrives rather than simply being there: the words rise into place,
+ * then the rule draws itself left to right — the same gesture `.link-editorial`
+ * makes on hover, so this is the site's own handwriting rather than a new trick.
+ * Both keyframe sets declare ONLY a `from`: the resting state then comes from
+ * the normal cascade, so nothing stays pinned by `animation-fill-mode` and the
+ * hover thickening below still works once the entrance has played. */
+.say-hello {
+  animation: say-hello-in 480ms var(--ease-editorial) 500ms backwards;
+}
+@keyframes say-hello-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* The rule itself. A background gradient rather than a border, because only a
+ * background can be drawn on from zero width. */
+.say-hello__label {
+  padding-bottom: 0.28em;
+  background-image: linear-gradient(
+    var(--color-maroon),
+    var(--color-maroon)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition: background-size 160ms var(--ease-press);
+  animation: say-hello-draw 520ms var(--ease-editorial) 720ms backwards;
+}
+@keyframes say-hello-draw {
+  from {
+    background-size: 0% 1px;
+  }
+}
+/* Hover has no fill to invert any more, so the rule answers instead: a hairline
+ * doubling to two — visible, and still not a box. */
+.say-hello:hover .say-hello__label {
+  background-size: 100% 2px;
+}
+@keyframes say-hello-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* The global reduced-motion reset squashes every animation to 0.01ms and one
+ * iteration — which would leave this dot frozen at whatever keyframe it landed
+ * on, i.e. half-faded. Kill the animation outright so it simply stays solid. */
+@media (prefers-reduced-motion: reduce) {
+  .say-hello__dot {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  /* No arriving, no drawing — the mark is simply present, rule and all. */
+  .say-hello,
+  .say-hello__label {
+    animation: none !important;
+  }
+}
+
+/* ---- Typing caret — the closing line writes itself in (TypedHeading).
+ * Sized in `em` so it tracks the heading's fluid clamp() at every viewport.
+ * `steps(1)` = a hard on/off, the way a text caret actually blinks; easing it
+ * would read as a pulsing decoration instead. */
+.type-caret {
+  display: inline-block;
+  width: 0.055em;
+  height: 0.78em;
+  margin-left: 0.07em;
+  vertical-align: -0.04em;
+  background-color: var(--color-maroon-deep);
+}
+.type-caret--blink {
+  animation: type-caret-blink 1.06s steps(1, end) infinite;
+}
+@keyframes type-caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
 /* ---- Custom cursor (desktop only) — maroon dot + trailing ring.
  * Mounted by CustomCursor.client; it adds `.has-custom-cursor` to <html> only
  * on fine-pointer devices, so the native cursor is hidden ONLY when ours runs. */
@@ -304,22 +432,21 @@
   will-change: transform;
 }
 
-/* Trailing hollow ring — eases toward the pointer, grows over clickables. */
+/* Trailing hollow ring — eases toward the pointer, grows over clickables.
+ * Size is NOT animated here: CustomCursor drives `scale` inside the same
+ * transform it already writes each frame, so growing and pressing stay on the
+ * compositor and can blend into each other mid-flight. Only colour transitions. */
 .cursor-ring {
   width: 2rem;
   height: 2rem;
   border: 1px solid var(--color-maroon);
   border-radius: 9999px;
   transition:
-    width 0.25s var(--ease-editorial),
-    height 0.25s var(--ease-editorial),
     background-color 0.25s var(--ease-editorial),
     border-color 0.25s var(--ease-editorial),
     opacity 0.3s var(--ease-editorial);
 }
 .cursor-ring--grow {
-  width: 3.25rem;
-  height: 3.25rem;
   background-color: color-mix(in srgb, var(--color-maroon) 14%, transparent);
   border-color: var(--color-maroon-soft);
 }
